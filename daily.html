@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日常測驗｜網路成癮現象觀察</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ecg-waves"></div>
+    <div class="progress-container"><div class="progress-bar" id="myBar"></div></div>
+
+    <nav>
+        <a href="index.html">首頁與介紹</a>
+        <a href="theory.html">機制與研究</a>
+        <a href="daily.html">日常與測驗</a>
+        <a href="result.html">影音與解方</a>
+    </nav>
+
+    <section id="daily" style="padding-top: 150px;">
+        <h2>大學生的網路成癮日常</h2>
+        <ul>
+            <li><i class="fa-solid fa-book-open-reader"></i> <strong>情境一：讀書查資料</strong> - 原本只是要查報告資料，結果點進YouTube、Dcard，最後忘記要做什麼。</li>
+            <li><i class="fa-solid fa-bed"></i> <strong>情境二：睡前滑手機</strong> - 本來只想看一下訊息，接著打開各大社群，最後時間直接消失。</li>
+            <li><i class="fa-solid fa-laptop-file"></i> <strong>情境三：上課做報告分心</strong> - 電腦開著作業，手機一亮就忍不住看，注意力被切碎。</li>
+            <li><i class="fa-solid fa-users-slash"></i> <strong>情境四：社交焦慮</strong> - 怕不知道朋友聊什麼，一直看熱門話題，擔心跟不上大家。</li>
+            <li><i class="fa-solid fa-battery-quarter icon-pulsing"></i> <strong>情境五：壓力逃避與心靈避難</strong> - 報告很多很煩，先滑手機逃避壓力。</li>
+        </ul>
+        
+        <div class="quiz-container">
+            <h3><i class="fa-solid fa-hand-pointer"></i> 互動一下：你中了幾個？</h3>
+            <p style="font-size: 1.15rem; font-weight: 500;">點擊勾選你的日常壞習慣</p>
+            <div class="checkbox-group">
+                <label><input type="checkbox" class="daily-check" onchange="toggleCheckStyle(this)"> 睡前滑超過30分鐘</label>
+                <label><input type="checkbox" class="daily-check" onchange="toggleCheckStyle(this)"> 明明很忙還是一直看手機</label>
+                <label><input type="checkbox" class="daily-check" onchange="toggleCheckStyle(this)"> 手機沒電會焦慮</label>
+                <label><input type="checkbox" class="daily-check" onchange="toggleCheckStyle(this)"> 讀書時忍不住開社群</label>
+                <label><input type="checkbox" class="daily-check" onchange="toggleCheckStyle(this)"> 常常滑完才發現時間不見了</label>
+            </div>
+            <button type="button" onclick="countChecked()">看分析結果</button>
+        </div>
+    </section>
+
+    <section id="quiz-full">
+        <div class="quiz-container">
+            <h3><i class="fa-solid fa-clipboard-question"></i> 社群成癮 6 題量表自我檢測</h3>
+            <p style="font-size: 1.15rem; font-weight: 500;">請依據自身情況給分：1（最不常）到 6（最常）</p>
+            <form id="addictionQuiz">
+                <div class="quiz-item"><span>1. 常常想用社群媒體嗎？</span><select class="q-score"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+                <div class="quiz-item"><span>2. 有衝動想一直使用社群媒體嗎？</span><select class="q-score"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+                <div class="quiz-item"><span>3. 使用社群媒體來逃避煩惱？</span><select class="q-score"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+                <div class="quiz-item"><span>4. 試著戒斷社群媒體卻失敗？</span><select class="q-score"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+                <div class="quiz-item"><span>5. 不能使用社群媒體的時候感到焦慮不安？</span><select class="q-score"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+                <div class="quiz-item"><span>6. 使用社群媒體對生活帶來負面影響？</span><select class="q-score"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+                <button type="button" onclick="calculateScore()">觀看測驗結果</button>
+            </form>
+            <div id="quizResult" style="margin-top: 25px; font-weight: bold; padding: 15px; border-radius: 10px; display: none;"></div>
+        </div>
+    </section>
+
+    <footer><p>© 2026 期末成果專案小組. All Rights Reserved.</p></footer>
+    <script src="main.js"></script>
+</body>
+</html>

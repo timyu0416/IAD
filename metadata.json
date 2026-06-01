@@ -1,0 +1,6 @@
+{
+  "name": "網路成癮現象觀察",
+  "description": "探討網路成癮現象的網頁，包含機制研究、日常觀察、自我檢測量表及解決方法。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

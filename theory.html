@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成癮機制與研究｜網路成癮現象觀察</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ecg-waves"></div>
+    <div class="progress-container"><div class="progress-bar" id="myBar"></div></div>
+
+    <nav>
+        <a href="index.html">首頁與介紹</a>
+        <a href="theory.html">機制與研究</a>
+        <a href="daily.html">日常與測驗</a>
+        <a href="result.html">影音與解方</a>
+    </nav>
+
+    <section id="mechanism" style="padding-top: 150px;">
+        <div class="icon-container">
+            <i class="fa-solid fa-gear icon-spin"></i>
+            <i class="fa-solid fa-gear icon-spin" style="animation-direction: reverse; font-size: 1.8rem; animation-duration: 4s;"></i>
+        </div>
+        <h2>為什麼我們停不下來？</h2>
+        
+        <h3><i class="fa-solid fa-eye"></i> 注意力經濟</h3>
+        <p>平台希望使用者停留越久越好，因為使用者的注意力會變成平台的價值。我們停留越久，平台越能推送更多內容。</p>
+        
+        <h3><i class="fa-solid fa-magnet"></i> 勸誘科技與福格行為模式</h3>
+        <p>史丹佛大學提出的「福格行為模式」指出，當平台結合了「動機」、「簡單行為」與「行為誘餌（如推播通知）」三要素，就能讓人不知不覺養成強迫使用的習慣。</p>
+        
+        <h3><i class="fa-solid fa-box-open"></i> 平台設計機制與變動性獎賞</h3>
+        <p>無限下滑、自動播放、演算法推薦、按讚回饋。使用者不知道下一則影片或貼文會不會很好看，因為不確定（未知獎賞的期待），所以像抽盲盒一樣一直滑下去。</p>
+        
+        <div class="quote">
+            我們不是每次都真的想滑手機，有時候是平台設計讓我們很難停下來；社群成癮不是你的錯，是科技巨頭的精心設計。
+        </div>
+    </section>
+
+    <section id="research">
+        <div class="icon-container">
+            <i class="fa-solid fa-brain icon-floating"></i>
+        </div>
+        <h2>多重視角的網路成癮研究</h2>
+        <h3><i class="fa-solid fa-wave-square"></i> 視角一：生理學證據（腦波）</h3>
+        <p>國衛院針對 92 位大學生，透過靜息態腦波（EEG）與機器學習，尋找客觀的神經生物指標。</p>
+        <p><strong>研究發現：</strong>網路成癮高風險組在 Delta 波與 Gamma 波頻段出現異常的腦區同步化現象，反映其抑制控制與獎賞處理機制異常；結合機器學習後，辨識準確率高達約 86%。</p>
+        
+        <!-- Interactive Brainwave Simulator -->
+        <div class="eeg-visualizer-container">
+            <div class="eeg-header">
+                <h4><i class="fa-solid fa-microchip"></i> 靜息態腦波 (EEG) 生理狀態模擬器</h4>
+                <p>切換群組觀測 Delta (慢速深睡眠波) 與 Gamma (快速高度認知波) 在不同腦區間的同步特徵：</p>
+            </div>
+            
+            <div class="eeg-tabs">
+                <button class="eeg-tab active" onclick="switchEegGroup('normal')" id="btn-eeg-normal">
+                    <i class="fa-solid fa-circle-check"></i> 正常健康對照組
+                </button>
+                <button class="eeg-tab" onclick="switchEegGroup('addict')" id="btn-eeg-addict">
+                    <i class="fa-solid fa-triangle-exclamation"></i> 網路成癮高風險組
+                </button>
+            </div>
+
+            <div class="eeg-display-grid">
+                <div class="eeg-canvas-box">
+                    <div class="canvas-header">
+                        <span id="pfc-label"><i class="fa-solid fa-brain" style="color: #007aff;"></i> 腦區 A: 前額葉皮質 (PFC)</span>
+                        <span id="pl-label"><i class="fa-solid fa-circle-nodes" style="color: #ff3b30;"></i> 腦區 B: 頂葉 (Parietal Lobe)</span>
+                    </div>
+                    <canvas id="eegCanvas" width="700" height="300"></canvas>
+                    <div class="canvas-footer">
+                        <span><span class="dot d-dot"></span> Delta 波 (慢波)</span>
+                        <span><span class="dot g-dot"></span> Gamma 波 (快波)</span>
+                        <span><span class="dot s-dot"></span> 綜合疊加腦波</span>
+                    </div>
+                </div>
+
+                <div class="eeg-metrics-box">
+                    <h5>生理指標實時定量評估</h5>
+                    <div class="metric-item">
+                        <div class="metric-info">
+                            <span>腦區間 Delta 同步率 (Coherence)</span>
+                            <strong id="m-delta-sync">12%</strong>
+                        </div>
+                        <div class="metric-bar-bg"><div class="metric-bar" id="b-delta-sync" style="width: 12%;"></div></div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-info">
+                            <span>腦區間 Gamma 同步率 (Coherence)</span>
+                            <strong id="m-gamma-sync">18%</strong>
+                        </div>
+                        <div class="metric-bar-bg"><div class="metric-bar" id="b-gamma-sync" style="width: 18%;"></div></div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-info">
+                            <span>大腦抑制控制能力 (Inhibitory Control)</span>
+                            <strong id="m-control-score">良好 (94%)</strong>
+                        </div>
+                        <div class="metric-bar-bg"><div class="metric-bar bg-green" id="b-control-score" style="width: 94%;"></div></div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-info">
+                            <span>邊緣系統獎賞渴望值 (Reward Craving)</span>
+                            <strong id="m-craving-score">安定 (15%)</strong>
+                        </div>
+                        <div class="metric-bar-bg"><div class="metric-bar bg-green" id="b-craving-score" style="width: 15%;"></div></div>
+                    </div>
+                    <div class="diagnostic-suggestion" id="diagnostic-text">
+                        <strong>生理分析：</strong>大腦各功能網絡高度獨立、協調，能對外界不確定的獎賞機制進行自上而下 (Top-Down) 的理性抗拒與抑制，成癮預測模型判定此狀態十分平穩。
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h3><i class="fa-solid fa-user-doctor"></i> 視角二：心理學與學術視角的轉變</h3>
+        <p><strong>從疾病到「有問題的網路使用」：</strong>目前學界逐漸不再單純用疾病二分法，而是以連續光譜的角度看待。</p>
+        <p><strong>共病現象：</strong>網路過度使用並非單一問題，它經常與憂鬱、焦慮或 ADHD 等心理狀況同時出現，形成複雜的共病現象。</p>
+    </section>
+
+    <footer><p>© 2026 期末成果專案小組. All Rights Reserved.</p></footer>
+    <script src="main.js"></script>
+</body>
+</html>
